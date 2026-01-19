@@ -15,7 +15,7 @@
       </div>
     <% end %>
 
-    <%= form_with url: auth_path, method: :post, local: true, class: "auth-form-inner" do |form| %>
+    <%= form_with url: auth_index_path, method: :post, local: true, class: "auth-form-inner" do |form| %>
       <div class="form-group">
         <%= form.label :access_key_id, "Access Key ID" %>
         <%= form.text_field :access_key_id, class: "form-control", required: true, placeholder: "AKIAIOSFODNN7EXAMPLE" %>
