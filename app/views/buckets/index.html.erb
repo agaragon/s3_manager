@@ -1,0 +1,43 @@
+<div class="buckets-container">
+  <div class="page-header">
+    <h1>Select a Bucket</h1>
+    <div class="header-actions">
+      <%= link_to "Logout", destroy_auth_path, method: :delete, class: "btn btn-secondary", data: { confirm: "Are you sure you want to logout?" } %>
+    </div>
+  </div>
+
+  <% if flash[:alert] %>
+    <div class="alert alert-error">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <% if flash[:notice] %>
+    <div class="alert alert-success">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <% if @buckets.empty? %>
+    <div class="empty-state">
+      <p>No buckets found or error loading buckets.</p>
+    </div>
+  <% else %>
+    <div class="buckets-list">
+      <% @buckets.each do |bucket| %>
+        <div class="bucket-item">
+          <%= link_to bucket_path(bucket[:name]), class: "bucket-link" do %>
+            <div class="bucket-icon">🪣</div>
+            <div class="bucket-info">
+              <div class="bucket-name"><%= bucket[:name] %></div>
+              <div class="bucket-meta">
+                Created: <%= bucket[:creation_date]&.strftime('%Y-%m-%d %H:%M:%S') %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+

@@ -1,0 +1,10 @@
+<%= form_with url: bucket_files_path(@bucket_name, prefix: prefix), method: :post, local: true, multipart: true, class: "upload-form" do |form| %>
+  <%= hidden_field_tag :prefix, prefix if prefix.present? %>
+  <div class="upload-form-inner">
+    <div class="upload-input">
+      <%= form.file_field :file, class: "form-control", required: true %>
+    </div>
+    <%= form.submit "Upload File", class: "btn btn-primary" %>
+  </div>
+<% end %>
+

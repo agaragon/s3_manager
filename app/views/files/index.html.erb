@@ -1,0 +1,69 @@
+<div class="files-container">
+  <div class="page-header">
+    <h1>Files in <%= @bucket_name %></h1>
+    <div class="header-actions">
+      <%= link_to "Back to Buckets", buckets_path, class: "btn btn-secondary" %>
+      <%= link_to "Logout", destroy_auth_path, method: :delete, class: "btn btn-secondary", data: { confirm: "Are you sure you want to logout?" } %>
+    </div>
+  </div>
+
+  <% if flash[:alert] %>
+    <div class="alert alert-error">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <% if flash[:notice] %>
+    <div class="alert alert-success">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <div class="breadcrumbs">
+    <% crumbs = breadcrumbs(@current_prefix) %>
+    <% crumbs.each_with_index do |crumb, index| %>
+      <% if crumb[:last] %>
+        <span class="breadcrumb-item active"><%= crumb[:name] %></span>
+      <% else %>
+        <%= link_to crumb[:name], bucket_files_path(@bucket_name, prefix: crumb[:path]), class: "breadcrumb-item" %>
+        <% unless index == crumbs.length - 1 %>
+          <span class="breadcrumb-separator">/</span>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="upload-section">
+    <%= render partial: 'upload_form', locals: { prefix: @current_prefix } %>
+  </div>
+
+  <div class="files-section">
+    <div class="files-table">
+      <% if @folders.any? || @files.any? %>
+        <table class="files-table-inner">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Size</th>
+              <th>Modified</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @folders.each do |folder| %>
+              <%= render partial: 'file_item', locals: { item: folder, bucket_id: @bucket_name, current_prefix: @current_prefix } %>
+            <% end %>
+            <% @files.each do |file| %>
+              <%= render partial: 'file_item', locals: { item: file, bucket_id: @bucket_name, current_prefix: @current_prefix } %>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="empty-state">
+          <p>This folder is empty. Upload files to get started.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+

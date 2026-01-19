@@ -1,0 +1,23 @@
+# Dockerfile para PostgreSQL - S3 Management
+# Use este Dockerfile para rodar apenas o PostgreSQL isoladamente
+FROM postgres:15
+
+# Configurar variáveis de ambiente para PostgreSQL
+ENV POSTGRES_USER=s3_management
+ENV POSTGRES_PASSWORD=postgres
+ENV POSTGRES_DB=s3_management_development
+
+# Criar diretório para scripts de inicialização
+RUN mkdir -p /docker-entrypoint-initdb.d
+
+# Copiar script para criar banco de teste
+COPY docker/postgres/init-test-db.sh /docker-entrypoint-initdb.d/01-init-test-db.sh
+RUN chmod +x /docker-entrypoint-initdb.d/01-init-test-db.sh
+
+# Expor a porta padrão do PostgreSQL
+EXPOSE 5432
+
+# O postgres:15 já tem um entrypoint que:
+# - Inicializa o banco de dados automaticamente na primeira execução
+# - Executa todos os scripts em /docker-entrypoint-initdb.d/ na ordem
+# - Inicia o servidor PostgreSQL

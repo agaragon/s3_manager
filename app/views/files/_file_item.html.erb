@@ -1,0 +1,32 @@
+<tr class="file-item <%= item[:type] %>">
+  <td class="file-name">
+    <% if item[:type] == 'folder' %>
+      <span class="file-icon">📁</span>
+      <%= link_to item[:name], bucket_files_path(bucket_id, prefix: item[:prefix]), class: "file-link" %>
+    <% else %>
+      <span class="file-icon"><%= file_icon(file_type_from_key(item[:key])) %></span>
+      <span class="file-link-text"><%= item[:name] %></span>
+    <% end %>
+  </td>
+  <td class="file-size">
+    <% if item[:type] == 'folder' %>
+      -
+    <% else %>
+      <%= format_file_size(item[:size]) %>
+    <% end %>
+  </td>
+  <td class="file-modified">
+    <% if item[:type] == 'file' && item[:last_modified] %>
+      <%= format_date(item[:last_modified]) %>
+    <% else %>
+      -
+    <% end %>
+  </td>
+  <td class="file-actions">
+    <% if item[:type] == 'file' %>
+      <%= link_to "Download", download_bucket_file_path(bucket_id, item[:key]), class: "btn btn-sm btn-primary" %>
+      <%= link_to "Delete", bucket_file_path(bucket_id, item[:key], prefix: current_prefix), method: :delete, class: "btn btn-sm btn-danger", data: { confirm: "Are you sure you want to delete #{item[:name]}?" } %>
+    <% end %>
+  </td>
+</tr>
+
